@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrollment System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Enrollment System</h1>
+
+  <nav>
+    <button class="tab-btn active" data-section="students-section">Students</button>
+    <button class="tab-btn" data-section="programs-section">Programs</button>
+    <button class="tab-btn" data-section="yearsem-section">Year & Semester</button>
+    <button class="tab-btn" data-section="subject-section">Subjects</button>
+    <button class="tab-btn" data-section="enrollments-section">Enrollments</button>
+  </nav>
+
+  <div id="students-section" class="tab-content">
+    <fieldset>
+      <button onclick="showAddStudentForm()" id="btnAddStudent">Add Student</button>
+      <legend>Student Table</legend>
+
+      <div id="addStudentContainer" style="display: none;">
+        <button type="button" id="closeFormBtn" class="close-btn">&times;</button>
+
+        <header class="form-header">
+          <h1 class="form-title">Add Student</h1>
+          <p class="form-subtitle">Fill out this form to add a student.</p>
+        </header>
+
+        <form id="addStudentForm">
+          <fieldset class="form-section">
+            <legend class="section-title">Student Information</legend>
+
+            <div class="form-group">
+              <label>Student Number / ID</label>
+              <input type="text" name="stud_id" required>
+            </div>
+
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" name="name" placeholder="Juan Dela Cruz" required>
+            </div>
+
+            <div class="form-group">
+              <label>Allowance</label>
+              <input type="number" name="allowance" required>
+            </div>
+
+            <div class="form-group">
+              <label>Year Level</label>
+              <select name="year_level" required>
+                <option value="">Select Year Level</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Program / Course</label>
+              <select name="program_id" id="programSelect" required>
+                <option value="">Select Program</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="submit-button">Submit</button>
+          <button type="button" id="cancelFormBtn" class="cancel-button">Cancel</button>
+        </form>
+      </div>
+
+      <div class="confirmation-message" id="confirmationMessage" style="display: none;">
+        <div class="message-content">
+          <h2>Student Added!</h2>
+          <p>The student has been successfully added.</p>
+          <button class="close-button" id="closeMessage">Close</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>STUDENT ID</th>
+            <th>NAME</th>
+            <th>PROGRAM</th>
+            <th>ALLOWANCE</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+      </table>
+    </fieldset>
+  </div>
+
+  <div id="programs-section" class="tab-content hidden">
+    <fieldset>
+      <button onclick="showAddProgramForm()" id="btnAddProgram">Add Program</button>
+      <legend>Program Table</legend>
+
+      <div id="addProgramContainer" style="display: none;">
+        <button type="button" id="closeProgramFormBtn" class="close-btn">&times;</button>
+
+        <header class="form-header">
+          <h1 class="form-title">Add Program</h1>
+          <p class="form-subtitle">Fill out this form to add a program.</p>
+        </header>
+
+        <form id="addProgramForm">
+          <div class="form-group">
+            <label>Program ID</label>
+            <input type="text" name="program_id" required>
+          </div>
+          <div class="form-group">
+            <label>Program Name</label>
+            <input type="text" name="program_name" required>
+          </div>
+          <div class="form-group">
+            <label>Institute</label>
+            <select name="ins_id" id="programInstituteSelect" required>
+              <option value="">Select Institute</option>
+            </select>
+          </div>
+
+          <button type="submit" class="submit-button">Submit</button>
+          <button type="button" id="cancelProgramFormBtn" class="cancel-button">Cancel</button>
+        </form>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>PROGRAM ID</th>
+            <th>PROGRAM NAME</th>
+            <th>INSTITUTE</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="programTable"></tbody>
+      </table>
+    </fieldset>
+  </div>
+
+  <div id="yearsem-section" class="tab-content hidden">
+    <fieldset>
+      <button onclick="showAddYearSemForm()" id="btnAddYearSem">Add School Year / Semester</button>
+      <legend>School Year & Semester</legend>
+
+      <div id="addYearSemContainer" style="display:none;">
+        <form id="addYearSemForm" data-mode="add">
+          <button type="button" class="close-form" id="closeYearSemFormBtn">&times;</button>
+
+          <h2 class="form-title">Add School Year / Semester</h2>
+          <p class="form-subtitle">Fill out this form to add a school year and semester.</p>
+
+          <div class="form-group">
+            <label>School Year From</label>
+            <input type="number" name="year_from" required>
+          </div>
+
+          <div class="form-group">
+            <label>School Year To</label>
+            <input type="number" name="year_to" required>
+          </div>
+
+          <div class="form-group">
+            <label>Semester</label>
+            <select name="sem_name" required>
+              <option value="1st Semester">1st Semester</option>
+              <option value="2nd Semester">2nd Semester</option>
+              <option value="Summer">Summer</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Save</button>
+            <button type="button" class="cancel-button" id="cancelYearSemFormBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>School Year</th>
+            <th>Semester</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="yearSemTable"></tbody>
+      </table>
+    </fieldset>
+  </div>
+
+  <div id="subject-section" class="tab-content hidden">
+    <fieldset>
+      <button type="button" onclick="showAddSubjectForm()" id="btnAddSubject">Add Subject</button>
+      <legend>Subjects</legend>
+
+      <div id="addSubjectContainer" style="display:none;">
+        <form id="addSubjectForm" data-mode="add">
+          <button type="button" class="close-form" id="closeSubjectFormBtn">&times;</button>
+
+          <h2 class="form-title">Add Subject</h2>
+          <p class="form-subtitle">Fill out this form to add a subject.</p>
+
+          <div class="form-group">
+            <label>Subject Code</label>
+            <input type="text" name="sub_code" required>
+          </div>
+
+          <div class="form-group">
+            <label>Subject Name</label>
+            <input type="text" name="subject_name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Units</label>
+            <input type="number" name="units" required>
+          </div>
+
+          <div class="form-group">
+            <label>Schedule</label>
+            <input type="text" name="schedule" required>
+          </div>
+
+          <div class="form-group">
+            <label>Semester</label>
+            <select name="sem_id" id="subjectSemesterSelect" required></select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Save</button>
+            <button type="button" class="cancel-button" id="cancelSubjectFormBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Units</th>
+            <th>Schedule</th>
+            <th>Semester</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="subjectTable"></tbody>
+      </table>
+    </fieldset>
+  </div>
+
+  <div id="enrollments-section" class="tab-content hidden">
+    <fieldset>
+      <button onclick="showEnrollForm()" id="btnAddEnrollment">Enroll Student</button>
+      <legend>Enrollments Table</legend>
+
+      <div id="enrollForm" style="display: none;">
+        <div class="container">
+          <header class="form-header">
+            <h1 class="form-title">Subject Enrollment Form</h1>
+            <button type="button" class="close-form">&times;</button>
+            <p class="form-subtitle">Fill out this form to enroll in a subject.</p>
+          </header>
+
+          <form id="enrollmentForm">
+            <fieldset class="form-section">
+              <legend class="section-title">1. Student Information</legend>
+
+              <div class="form-group">
+                <label>Student Number / ID</label>
+                <input type="text" name="student_id" required>
+              </div>
+
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="student_name" placeholder="Juan Dela Cruz" required>
+              </div>
+
+              <div class="form-group">
+                <label>Year Level</label>
+                <select name="year_level" required>
+                  <option value="">Select Year Level</option>
+                  <option>1st Year</option>
+                  <option>2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Program / Course</label>
+                <select name="program_id" id="enrollProgramSelect" required>
+                  <option value="">Select Program</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Section</label>
+                <input type="text" name="section" placeholder="e.g., A1, IT-2B">
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend class="section-title">2. Subject Information</legend>
+
+              <div class="form-group">
+                <label>Select Subject</label>
+                <select name="subject_id" id="subjectSelect" required>
+                  <option value="">Select Subject</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Subject Code</label>
+                <input type="text" id="subjectCode" name="subject_code" readonly>
+              </div>
+
+              <div class="form-group">
+                <label>Subject Title</label>
+                <input type="text" id="subjectTitle" name="subject_title" readonly>
+              </div>
+
+              <div class="form-group">
+                <label>Units / Credits</label>
+                <input type="number" id="units" name="units" readonly>
+              </div>
+
+              <div class="form-group">
+                <label>Schedule (Day & Time)</label>
+                <input type="text" id="schedule" name="schedule" readonly>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="submit-button">Submit Enrollment</button>
+          </form>
+        </div>
+
+        <div class="confirmation-message" id="enrollConfirmationMessage" style="display: none;">
+          <div class="message-content">
+            <h2>Enrollment Submitted!</h2>
+            <p>Your subject enrollment has been recorded successfully.</p>
+            <p>Please wait for registrar confirmation.</p>
+            <button class="close-button" id="closeEnrollMessage">Close</button>
+          </div>
+        </div>
+
+        <button class="close-button">Cancel</button>
+      </div>
+
+      <div id="enrollmentContainer">
+        <table>
+          <thead>
+            <tr>
+              <th>STUDENT ID</th>
+              <th>NAME</th>
+              <th>SUBJECT ID</th>
+              <th>SUBJECT NAME</th>
+              <th>SUBJECT CODE</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="enrolledTable"></tbody>
+        </table>
+      </div>
+    </fieldset>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
